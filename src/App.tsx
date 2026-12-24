@@ -51,6 +51,18 @@ export default function App() {
     return () => io.disconnect();
   }, [filter]);
 
+  useEffect(() => {
+    const move = (e: PointerEvent) => {
+      const card = (e.target as Element).closest<HTMLElement>('.card');
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      card.style.setProperty('--my', `${e.clientY - r.top}px`);
+    };
+    document.addEventListener('pointermove', move);
+    return () => document.removeEventListener('pointermove', move);
+  }, []);
+
   const visible =
     filter === 'All' ? projects : projects.filter((p) => p.filters.includes(filter));
 
