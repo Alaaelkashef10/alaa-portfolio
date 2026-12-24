@@ -252,7 +252,7 @@ main { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--pad); }
 .hero {
   position: relative;
   overflow: hidden;
-  min-height: 100svh;
+  min-height: min(100svh, 940px);
   display: flex;
   flex-direction: column;
   padding: 148px 0 0;
@@ -779,6 +779,8 @@ main { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--pad); }
 
 /* ---------- responsive ---------- */
 @media (max-width: 1080px) {
+  .hero { min-height: 0; }
+  .hero-stage { flex: none; }
   .principles { grid-template-columns: 1fr 1fr; }
   .skill-groups { grid-template-columns: 1fr; }
   .skill-group { max-width: none; }
@@ -804,8 +806,8 @@ main { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--pad); }
   .hero { padding-top: 104px; }
   .hero-eyebrow { margin-bottom: 22px; }
   .hero-name { font-size: clamp(48px, 13.8vw, 64px); letter-spacing: -0.05em; }
-  .hero-photo { top: 92px; right: -46px; height: 414px; }
-  .hero-copy { margin-top: 314px; }
+  .hero-photo { top: 84px; right: 14px; height: 402px; }
+  .hero-copy { margin-top: 302px; }
   .hero-live-chip { display: none; }
   .hero-eyebrow { font-size: 9px; letter-spacing: 0.08em; white-space: nowrap; padding: 8px 13px; }
   .hero-line-outline { -webkit-text-stroke-width: 1.4px; }
