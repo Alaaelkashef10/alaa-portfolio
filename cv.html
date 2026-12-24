@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Alaa Elkashef — CV</title>
+    <style>
+      @page { size: A4; margin: 14mm 15mm; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: "Inter", "Segoe UI", Helvetica, Arial, sans-serif;
+        color: #14201a;
+        font-size: 10.2pt;
+        line-height: 1.45;
+      }
+      .mono {
+        font-family: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+        font-size: 7.5pt;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: #0a8a5f;
+      }
+      header { border-bottom: 2.5px solid #0a8a5f; padding-bottom: 10px; margin-bottom: 14px; }
+      h1 { font-size: 27pt; margin: 2px 0 2px; letter-spacing: -0.01em; }
+      h1 em { font-family: Georgia, serif; font-style: italic; font-weight: 500; color: #0a8a5f; }
+      .title { font-size: 12pt; font-weight: 700; margin: 0 0 6px; }
+      .contact { font-size: 9.3pt; color: #3d4f46; margin: 0; }
+      .contact a { color: #0a8a5f; text-decoration: none; }
+      h2 {
+        font-size: 11.5pt;
+        margin: 15px 0 7px;
+        padding-bottom: 3px;
+        border-bottom: 1px solid #d8e4dd;
+      }
+      h2 em { font-family: Georgia, serif; font-style: italic; font-weight: 500; color: #0a8a5f; }
+      p { margin: 0 0 6px; }
+      .project { margin-bottom: 9px; }
+      .project-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+      .project h3 { font-size: 10.8pt; margin: 0; }
+      .stack { font-family: ui-monospace, monospace; font-size: 8pt; color: #0a8a5f; white-space: nowrap; }
+      ul { margin: 3px 0 0; padding-left: 16px; }
+      li { margin-bottom: 2px; }
+      .edu-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+      .edu h3 { font-size: 10.8pt; margin: 0; }
+      .period { font-family: ui-monospace, monospace; font-size: 8.2pt; color: #0a8a5f; white-space: nowrap; }
+      .muted { color: #3d4f46; }
+      .skills p { margin-bottom: 3px; }
+      .skills strong { display: inline-block; min-width: 128px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <p class="mono">Backend Developer (.NET) · Egypt · Open to work</p>
+      <h1>Alaa <em>Elkashef</em></h1>
+      <p class="title">Computer Science Student &amp; Backend Developer</p>
+      <p class="contact">
+        <a href="mailto:alaaelk943@gmail.com">alaaelk943@gmail.com</a> ·
+        <a href="https://www.linkedin.com/in/alaa-elkashef/">linkedin.com/in/alaa-elkashef</a> ·
+        <a href="https://github.com/Alaaelkashef10">github.com/Alaaelkashef10</a> ·
+        <a href="https://alaa.is-a.dev">alaa.is-a.dev</a>
+      </p>
+    </header>
+
+    <h2>Sum<em>mary</em></h2>
+    <p>
+      Computer Science student specializing in backend development with ASP.NET Core,
+      Entity Framework Core, and Node.js. Experienced in designing secure RESTful APIs,
+      implementing role-based authentication, and structuring relational database
+      workflows across full-stack projects, including a live app deployed on Azure.
+      Collaborates in agile teams with a focus on data integrity and clean architecture.
+    </p>
+
+    <h2>Edu<em>cation</em></h2>
+    <div class="edu">
+      <div class="edu-head">
+        <h3>Sinai University — BSc Computer Science and Information Technology</h3>
+        <span class="period">Sep 2023 – Expected Jun 2027</span>
+      </div>
+      <p class="muted">
+        Relevant coursework: Data Structures &amp; Algorithms, Object-Oriented
+        Programming, Relational Databases, Software Engineering, Web Development.
+      </p>
+    </div>
+
+    <h2>Pro<em>jects</em></h2>
+
+    <div class="project">
+      <div class="project-head">
+        <h3>CashFlow Calendar — Full-Stack App for Irregular Income</h3>
+        <span class="stack">.NET 10 · PostgreSQL · React · TypeScript · Azure</span>
+      </div>
+      <ul>
+        <li>Projects the balance day by day and warns about negative days before they happen.</li>
+        <li>AI entry categorization with user correction; installable PWA, deployed live on Azure.</li>
+      </ul>
+    </div>
+
+    <div class="project">
+      <div class="project-head">
+        <h3>Sakany — Real Estate Rental Platform</h3>
+        <span class="stack">ASP.NET Core MVC · EF Core · SQL Server</span>
+      </div>
+      <ul>
+        <li>Co-developed a multi-role platform (Admin, Owner, Tenant) in a 5-person team with an end-to-end rental request workflow.</li>
+        <li>Auto-generated lease contracts with QuestPDF and automated email dispatch with MailKit; RBAC, messaging, reviews, and wishlist.</li>
+        <li>Secured credentials with PBKDF2-SHA256 password hashing at 100,000 iterations.</li>
+      </ul>
+    </div>
+
+    <div class="project">
+      <div class="project-head">
+        <h3>EdTech API — Online Learning Platform Backend</h3>
+        <span class="stack">Node.js · Express · MongoDB</span>
+      </div>
+      <ul>
+        <li>RESTful API with JWT authentication and role-based access for instructors and students.</li>
+        <li>Course and lesson CRUD, enrollment, and per-lesson progress tracking; deployed to production on Railway.</li>
+      </ul>
+    </div>
+
+    <div class="project">
+      <div class="project-head">
+        <h3>FPL MCP — Fantasy Premier League MCP Server</h3>
+        <span class="stack">Python · MCP · Docker</span>
+      </div>
+      <ul>
+        <li>Read-only Model Context Protocol server exposing Fantasy Premier League data and manager tools to Claude via Composio.</li>
+      </ul>
+    </div>
+
+    <h2>Ski<em>lls</em></h2>
+    <div class="skills">
+      <p><strong>Backend &amp; Databases</strong> C#, .NET, ASP.NET Core, EF Core, Node.js, Express, PostgreSQL, SQL Server, MongoDB, MySQL</p>
+      <p><strong>Frontend</strong> React, TypeScript, JavaScript, HTML, CSS</p>
+      <p><strong>Tools &amp; DevOps</strong> Docker, Azure, Git, GitHub Actions, Postman, Python</p>
+      <p><strong>Concepts</strong> REST APIs, JWT Authentication, OOP, Database Design, Data Integrity, Clean Architecture</p>
+    </div>
+  </body>
+</html>
