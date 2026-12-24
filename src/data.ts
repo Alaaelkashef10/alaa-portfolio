@@ -7,6 +7,8 @@ export interface Project {
   tech: string[];
   github: string;
   live?: string;
+  /** Screenshot path inside public/, e.g. './shots/cashflow.png' */
+  image?: string;
 }
 
 export const profile = {
@@ -19,6 +21,10 @@ export const profile = {
   tagline:
     'Computer Science student building secure RESTful APIs and full-stack systems with ASP.NET Core, Node.js, and PostgreSQL.',
 };
+
+// Paste your Formspree endpoint here (https://formspree.io/f/xxxxxxx).
+// While empty, the form falls back to opening the mail app.
+export const formEndpoint = 'https://formspree.io/f/xrpkovyp';
 
 export const projects: Project[] = [
   {

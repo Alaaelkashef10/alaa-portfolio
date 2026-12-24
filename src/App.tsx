@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
-import { principles, profile, projects, skillGroups } from './data';
+import { formEndpoint, principles, profile, projects, skillGroups } from './data';
 
 const FILTERS = ['All', '.NET', 'Node.js', 'React', 'Python'];
 const MARQUEE = [
@@ -64,8 +64,26 @@ export default function App() {
     }
   };
 
-  const sendMessage = (e: FormEvent) => {
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+
+  const sendMessage = async (e: FormEvent) => {
     e.preventDefault();
+    if (formEndpoint) {
+      setStatus('sending');
+      try {
+        const res = await fetch(formEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(form),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        setForm({ name: '', email: '', subject: '', message: '' });
+        setStatus('sent');
+      } catch {
+        setStatus('error');
+      }
+      return;
+    }
     const subject = encodeURIComponent(form.subject || 'Hello from your portfolio');
     const body = encodeURIComponent(`${form.message}\n\n— ${form.name} (${form.email})`);
     window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
@@ -164,10 +182,6 @@ export default function App() {
             <div>
               <dt>Live deployments</dt>
               <dd>02</dd>
-            </div>
-            <div>
-              <dt>Technologies</dt>
-              <dd>21</dd>
             </div>
             <div>
               <dt>Graduating</dt>
@@ -269,9 +283,13 @@ export default function App() {
                 <article className="card project reveal" key={project.name}>
                   <div className={`project-visual visual-${idx}`} aria-hidden="true">
                     <span className="project-index">{String(idx + 1).padStart(2, '0')}</span>
-                    <span className="project-initials">
-                      {project.name.split(' ').map((w) => w[0]).slice(0, 2).join('')}
-                    </span>
+                    {project.image ? (
+                      <img className="project-shot" src={project.image} alt="" loading="lazy" />
+                    ) : (
+                      <span className="project-initials">
+                        {project.name.split(' ').map((w) => w[0]).slice(0, 2).join('')}
+                      </span>
+                    )}
                     <span className="project-visual-tag">{project.tech[0]}</span>
                     {project.live && <span className="project-live">● Live</span>}
                   </div>
@@ -429,9 +447,13 @@ export default function App() {
                   placeholder="Write your message…"
                 />
               </label>
-              <button type="submit" className="btn btn-solid btn-lg btn-block">
-                Send Message <span aria-hidden="true">→</span>
+              <button type="submit" className="btn btn-solid btn-lg btn-block" disabled={status === 'sending'}>
+                {status === 'sending' ? 'Sending…' : 'Send Message'} <span aria-hidden="true">→</span>
               </button>
+              <p role="status">
+                {status === 'sent' && 'Message sent. Thank you!'}
+                {status === 'error' && `Could not send. Please email ${profile.email}.`}
+              </p>
             </form>
           </div>
         </section>
