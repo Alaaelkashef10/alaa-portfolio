@@ -7,7 +7,6 @@ const MARQUEE = [
   'ASP.NET Core', 'C#', 'PostgreSQL', 'Node.js', 'React', 'TypeScript',
   'EF Core', 'Docker', 'Azure', 'SQL Server', 'MongoDB', 'REST APIs',
 ];
-const CHART = [38, 52, 44, 66, 58, 78, 70, 92, 84, 100];
 
 function Heading({
   index,
@@ -113,95 +112,68 @@ export default function App() {
       <main>
         {/* ---------------- HERO ---------------- */}
         <section className="hero" id="home">
-          <div className="hero-copy">
+          <div className="hero-stage">
             <p className="hero-eyebrow reveal in">
               <span className="dot" aria-hidden="true" />
               {profile.title} · {profile.location} · Open to work
             </p>
-            <h1 className="hero-name">
-              <span className="hero-line">ALAA</span>
-              <span className="hero-line hero-line-outline">ELKASHEF</span>
+            <h1 className="hero-name" aria-label={profile.name}>
+              <span className="hero-line" aria-hidden="true">ALAA</span>
+              <span className="hero-line hero-line-outline" aria-hidden="true">ELKASHEF</span>
             </h1>
-            <p className="hero-tagline">
-              Computer Science student building <strong>secure RESTful APIs</strong> and
-              full-stack systems with <span className="accent">ASP.NET Core</span>,{' '}
-              <span className="accent">Node.js</span>, and{' '}
-              <span className="accent">PostgreSQL</span> — from database schema to a
-              deployed product.
-            </p>
-            <div className="hero-buttons">
-              <a className="btn btn-solid btn-lg" href="#projects">
-                Explore Projects <span aria-hidden="true">↓</span>
-              </a>
-              <a className="btn btn-ghost btn-lg" href="./Alaa_Elkashef_CV.pdf" target="_blank" rel="noreferrer">
-                Download CV
-              </a>
+            <div className="hero-photo" aria-hidden="true">
+              <span className="hero-photo-glow" />
+              <img src="./alaa.png" alt="" width={519} height={900} loading="eager" />
             </div>
-            <dl className="hero-stats">
-              <div>
-                <dt>Featured projects</dt>
-                <dd>04</dd>
-              </div>
-              <div>
-                <dt>Live deployments</dt>
-                <dd>02</dd>
-              </div>
-              <div>
-                <dt>Technologies</dt>
-                <dd>21</dd>
-              </div>
-              <div>
-                <dt>Graduating</dt>
-                <dd>2027</dd>
-              </div>
-            </dl>
-          </div>
-
-          <div className="hero-visual" aria-hidden="true">
-            <div className="window">
-              <div className="window-bar">
-                <span className="win-dot win-red" />
-                <span className="win-dot win-yellow" />
-                <span className="win-dot win-green" />
-                <span className="window-title">cashflow — projected balance</span>
-                <span className="window-live">● LIVE</span>
-              </div>
-              <div className="window-body">
-                <div className="window-row">
-                  <div>
-                    <p className="mono-label">Projected balance</p>
-                    <p className="window-amount">Day-by-day</p>
-                  </div>
-                  <span className="window-chip">.NET 10 · Azure</span>
-                </div>
-                <div className="chart">
-                  {CHART.map((h, i) => (
-                    <span
-                      key={i}
-                      className={i === CHART.length - 1 ? 'bar bar-last' : 'bar'}
-                      style={{ height: `${h}%` }}
-                    />
-                  ))}
-                </div>
-                <div className="window-code">
-                  <p><span className="tok-k">GET</span> <span className="tok-p">/api/v1/forecast</span> <span className="tok-s">200 OK</span></p>
-                  <p><span className="tok-k">POST</span> <span className="tok-p">/api/v1/entries</span> <span className="tok-s">201 Created</span></p>
-                  <p><span className="tok-c">{'// negative days flagged before they happen'}</span></p>
-                </div>
+            <div className="hero-copy">
+              <p className="hero-tagline">
+                Computer Science student building <strong>secure RESTful APIs</strong> and
+                full-stack systems with <span className="accent">ASP.NET Core</span>,{' '}
+                <span className="accent">Node.js</span>, and{' '}
+                <span className="accent">PostgreSQL</span> — from database schema to a
+                deployed product.
+              </p>
+              <div className="hero-buttons">
+                <a className="btn btn-solid btn-lg" href="#projects">
+                  Explore Projects <span aria-hidden="true">↓</span>
+                </a>
+                <a className="btn btn-ghost btn-lg" href="./Alaa_Elkashef_CV.pdf" target="_blank" rel="noreferrer">
+                  Download CV
+                </a>
               </div>
             </div>
-            <div className="float-card float-a">
-              <span className="mono-label">Stack</span>
-              <strong>ASP.NET Core · PostgreSQL</strong>
-            </div>
-            <div className="float-card float-b">
+            <a
+              className="hero-live-chip"
+              href="https://cashflowweb4821.z1.web.core.windows.net/"
+              target="_blank"
+              rel="noreferrer"
+            >
               <span className="check-badge" aria-hidden="true">✓</span>
-              <div>
-                <strong>Deployed on Azure</strong>
-                <small>CashFlow Calendar · PWA</small>
-              </div>
-            </div>
+              <span>
+                <strong>CashFlow Calendar</strong>
+                <small>Live on Azure · .NET 10 · PWA</small>
+              </span>
+              <span className="hero-live-arrow" aria-hidden="true">↗</span>
+            </a>
           </div>
+          <dl className="hero-stats">
+            <div>
+              <dt>Featured projects</dt>
+              <dd>04</dd>
+            </div>
+            <div>
+              <dt>Live deployments</dt>
+              <dd>02</dd>
+            </div>
+            <div>
+              <dt>Technologies</dt>
+              <dd>21</dd>
+            </div>
+            <div>
+              <dt>Graduating</dt>
+              <dd>2027</dd>
+            </div>
+          </dl>
         </section>
 
         <div className="marquee" aria-hidden="true">
