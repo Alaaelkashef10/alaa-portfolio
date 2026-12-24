@@ -123,7 +123,7 @@ export default function App() {
             </h1>
             <div className="hero-photo" aria-hidden="true">
               <span className="hero-photo-glow" />
-              <img src="./alaa.png" alt="" width={519} height={900} loading="eager" />
+              <img src="./alaa.png" alt="" width={519} height={737} loading="eager" />
             </div>
             <div className="hero-copy">
               <p className="hero-tagline">
