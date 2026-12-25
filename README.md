@@ -5,7 +5,7 @@ Computer Science student at Sinai University (expected 2027), building
 secure RESTful APIs and full-stack systems with ASP.NET Core, Node.js,
 and PostgreSQL.
 
-**Live site:** https://alaaelkashef10.github.io/alaa-portfolio/
+**Live site:** https://alaa.is-a.dev/
 
 ## Featured projects
 
